@@ -1,0 +1,56 @@
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+    -fx-base: #2f2941;
+    -fx-background: #211e30;
+    -fx-accent: #d0959c;
+    -fx-focus-color: #e8b866;
+    -fx-faint-focus-color: transparent;
+}
+.pixel-window, .speech, .pixel-button {
+    -fx-background-color: transparent;
+    -fx-border-image-slice: 5 fill;
+    -fx-border-image-width: 10;
+    -fx-border-image-repeat: stretch;
+}
+.pixel-window {
+    -fx-border-image-source: url("ui/window.png");
+    -fx-padding: 14;
+}
+.speech {
+    -fx-border-image-source: url("ui/bubble.png");
+    -fx-padding: 13 14 12 14;
+    -fx-font-size: 14px;
+}
+.pixel-button {
+    -fx-border-image-source: url("ui/tab.png");
+    -fx-border-image-width: 7;
+    -fx-padding: 5 10 5 10;
+    -fx-cursor: hand;
+}
+.pixel-button:hover, .pixel-button:focused, .pixel-button:selected {
+    -fx-border-image-source: url("ui/tab-selected.png");
+}
+.label, .pixel-button, .text-field {
+    -fx-text-fill: #fff0e7;
+}
+.title { -fx-font-weight: bold; -fx-font-size: 17px; -fx-text-fill: #ffe4a3; }
+.muted { -fx-text-fill: #c9b9cf; -fx-font-size: 12px; }
+.weather { -fx-text-fill: #f0aab3; }
+.time { -fx-text-fill: #ffe4a3; -fx-font-size: 12px; }
+.text-field {
+    -fx-background-color: #33293e;
+    -fx-background-radius: 0;
+    -fx-border-color: #655675;
+    -fx-prompt-text-fill: #c9b9cf;
+}
+.text-field:focused { -fx-border-color: #e8b866; }
+.scroll-pane, .scroll-pane > .viewport { -fx-background-color: transparent; }
+.activity-list { -fx-padding: 0; -fx-background-insets: 0; }
+.stat-row {
+    -fx-padding: 4 1 4 1;
+    -fx-border-color: #43374e transparent transparent transparent;
+}
+.progress-bar { -fx-pref-height: 7; -fx-min-height: 7; }
+.progress-bar > .track { -fx-background-color: #3a3047; -fx-background-radius: 0; -fx-padding: 0; }
+.progress-bar > .bar { -fx-background-color: #c990aa; -fx-background-radius: 0; -fx-background-insets: 0; -fx-padding: 0; }

@@ -1,0 +1,15 @@
+<configuration>
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder><pattern>%date{HH:mm:ss} %-5level %logger{24} - %msg%n</pattern></encoder>
+    </appender>
+    <appender name="ERRORS" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${pixelcat.home:-${user.home}/.pixelcat}/logs/errors.log</file>
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter"><level>WARN</level></filter>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${pixelcat.home:-${user.home}/.pixelcat}/logs/errors.%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
+            <maxFileSize>1MB</maxFileSize><maxHistory>7</maxHistory><totalSizeCap>10MB</totalSizeCap>
+        </rollingPolicy>
+        <encoder><pattern>%date %-5level %logger - %msg%n</pattern></encoder>
+    </appender>
+    <root level="INFO"><appender-ref ref="CONSOLE"/><appender-ref ref="ERRORS"/></root>
+</configuration>
